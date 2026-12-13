@@ -52,3 +52,9 @@ button:disabled{opacity:.5;cursor:not-allowed}button:not(:disabled){cursor:point
 
 /* Hide only the two heading paw decorations; approved source artwork stays intact. */
 .collection{clip-path:polygon(0 0,14% 0,14% 11%,20% 11%,20% 0,80% 0,80% 11%,86% 11%,86% 0,100% 0,100% 100%,0 100%)}
+
+/* Remove the remaining EAC headphone paw in both collection and result views. */
+.collection-art{position:relative;margin:24px 0}
+.collection-art .collection{margin:0}
+.collection-art::after{content:"";position:absolute;left:77.15%;top:72.9%;width:2.75%;height:6.6%;border-radius:50%;background:linear-gradient(135deg,#9697a7,#8c8d9e);pointer-events:none}
+.ear-cover{position:absolute;border-radius:50%;background:linear-gradient(135deg,#9697a7,#8c8d9e);pointer-events:none}
