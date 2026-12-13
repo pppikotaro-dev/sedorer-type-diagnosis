@@ -1,4 +1,5 @@
 import {resultURL,resultFromHash} from './result-link.js';
+import {setupResultImage} from './result-image.js';
 import {scoreAnswers,validateQuestions,validateResult,axisExplanation,AXIS_KEYS,AXES,themeColor,lineMessage} from './scoring.js';
 const q=s=>document.querySelector(s);
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
@@ -7,13 +8,15 @@ let answers=Array(15).fill(null),index=0,current=null,epoch=0,completed=false;
 async function json(path){const r=await fetch(new URL(path,import.meta.url));if(!r.ok)throw new Error('必要なデータを読み込めません');return r.json();}
 function status(text){q('#app-status').textContent=text;}
 function saveDraft(){try{sessionStorage.setItem(DRAFT,JSON.stringify({answers,index,completed}));}catch{status('このブラウザでは回答を保存できません。再読み込みすると回答が消えます。');}}
-function switchScreen(id){for(const name of ['start-screen','question-screen','result','missing-screen'])q('#'+name).hidden=name!==id;q('#load-status').hidden=true;window.scrollTo(0,0);}
+let clearResultImage=()=>{};
+function switchScreen(id){clearResultImage();for(const name of ['start-screen','question-screen','result','missing-screen'])q('#'+name).hidden=name!==id;q('#load-status').hidden=true;window.scrollTo(0,0);}
 function clearHash(){history.replaceState(null,'',location.pathname+location.search);}
 function resetChecks(){document.querySelectorAll('#checks input').forEach(e=>e.checked=false);q('#count').textContent='0';}
 async function start(){
  const [questions,original,explanations,layout,hints]=await Promise.all([json('./data/questions.json'),json('./data/results.json'),json('./data/axis_explanations.json'),json('./data/image-layout.json'),json('./data/self_hints.json')]);
  validateQuestions(questions);
  const results=original;
+ clearResultImage=setupResultImage(()=>current,type=>results[type],layout);
  for(const [code,r] of Object.entries(results)){
   if(!original[code]||!r.name.endsWith('せどらー')||r.self_check?.length!==10||r.strengths?.length!==5)throw new Error('結果原稿が不正です');
  }

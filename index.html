@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:,">
   <title>あなたは何せどらー？</title>
-  <link rel="stylesheet" href="src/styles.css?v=no-paws-2">
-  <script type="module" src="src/app.js?v=no-paws-2"></script>
+  <link rel="stylesheet" href="src/styles.css?v=result-image-1">
+  <script type="module" src="src/app.js?v=result-image-1"></script>
   <link rel="stylesheet" href="src/result-link.css">
 </head>
 <body>
@@ -71,6 +71,15 @@
       <div class="kicker">04 / SELF CHECK</div>
       <h2><span id="check-title"></span> <span id="count" role="status" aria-live="polite">0</span>/10</h2>
       <p class="note">遊びとして楽しむチェックです。診断の採点には影響しません。</p><div id="checks"></div><button id="reset-checks" type="button">チェックをリセット</button>
+    </section>
+    <section id="result-save" class="no-capture">
+      <button id="save-result" type="button" class="primary">結果を保存</button>
+      <p id="saved-image-status" class="note" role="status" aria-live="polite"></p>
+      <div id="saved-image-panel" hidden>
+        <img id="saved-image" alt="">
+        <a id="download-result-image" class="secondary">画像をダウンロード</a>
+        <button id="close-saved-image" class="text-button" type="button">画像を閉じる</button>
+      </div>
     </section>
     <section id="result-share" class="no-capture">
       <a id="line-share" target="_blank" rel="noopener noreferrer">LINEで診断結果を送る</a>

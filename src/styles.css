@@ -58,3 +58,10 @@ button:disabled{opacity:.5;cursor:not-allowed}button:not(:disabled){cursor:point
 .collection-art .collection{margin:0}
 .collection-art::after{content:"";position:absolute;left:77.15%;top:72.9%;width:2.75%;height:6.6%;border-radius:50%;background:linear-gradient(135deg,#9697a7,#8c8d9e);pointer-events:none}
 .ear-cover{position:absolute;border-radius:50%;background:linear-gradient(135deg,#9697a7,#8c8d9e);pointer-events:none}
+
+/* Summary PNG save action and a long-press fallback for mobile browsers. */
+#result-save{border:0;padding-bottom:0}
+#saved-image-status:empty{display:none}
+#saved-image-status{margin-top:12px}
+#saved-image{display:block;width:100%;height:auto;margin:16px 0;border-radius:12px}
+#download-result-image{display:block;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:800}
