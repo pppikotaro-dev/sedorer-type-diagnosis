@@ -1,0 +1,44 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#192033;font-family:system-ui,sans-serif;line-height:1.8}main{max-width:620px;margin:auto;background:white;padding:20px}header{display:flex;justify-content:space-between;font-weight:900;letter-spacing:.08em;font-size:13px}.hero{margin:18px 0;background:#F3E46B;border:2px solid #192033;border-radius:22px;text-align:center;padding:24px 12px;box-shadow:4px 4px #192033}.hero img{width:230px;max-width:85%;height:280px;object-fit:contain;display:block;margin:auto}.tag{font-size:12px;font-weight:800;letter-spacing:.15em}h1{font-size:32px;line-height:1.25;margin:8px 0}h2{font-size:22px;margin:0 0 12px;line-height:1.4}h3{font-size:16px;margin:15px 0 4px}p{margin:5px 0 12px}section{padding:24px 0;border-bottom:1px solid #ddd}.bar{display:flex;height:14px;border-radius:20px;overflow:hidden;background:#F1ABCA}.bar span{background:#79A7F5}.ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:14px}.note{font-size:12px;color:#555}.tile{background:#f5f7fb;border-radius:14px;padding:14px;margin:10px 0}.tile b{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{border:1px solid #192033;border-radius:12px;padding:12px;background:#fff}label{display:flex;align-items:start;gap:9px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}input{accent-color:#4975CB;width:18px;height:18px;flex-shrink:0}button{width:100%;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:16px;background:#06c755;color:white}footer{font-size:12px;color:#555;padding:20px 0}.kicker{color:#4975CB;font-weight:900;font-size:12px;letter-spacing:.15em}
+
+/* Phase 01: interaction/accessibility fixes only. */
+[hidden]{display:none!important}
+.type-picker{margin:16px 0;display:flex;gap:8px;align-items:center}
+.type-picker label{border:0}
+.type-picker select{flex:1;min-width:0;padding:10px;border-radius:8px}
+.pair div{min-width:0}
+.pair a{display:block;color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #4975CB;outline-offset:3px}
+#reset-checks{width:auto;padding:6px 10px;font:inherit;font-size:12px;color:#192033;background:#f5f7fb;border:1px solid #192033;margin-top:12px}
+#count{font:inherit}
+
+/* Approved V1.0 sizing: default; ?layout=v11 retains the reference layout. */
+.character-frame{position:relative;width:230px;max-width:85%;height:280px;margin:auto;overflow:hidden}
+.hero .character-frame img{position:absolute;max-width:none;margin:0;object-fit:contain}
+
+/* Phase 02 additions. Phase 01 base styles and approved character frame are retained. */
+.collection{display:block;width:100%;height:auto;margin:24px 0}
+#start-screen{padding-top:28px}#start-screen h1{font-size:clamp(40px,10vw,52px);font-weight:900;line-height:1.35}
+.intro-facts{background:#F3E46B;padding:12px;border-radius:12px;font-weight:700;font-size:14px}
+.primary{background:#4975CB;color:white}.secondary{background:white;color:#192033;border:1px solid #192033;margin-top:10px}
+button:disabled{opacity:.5;cursor:not-allowed}button:not(:disabled){cursor:pointer}
+.text-button{background:none;color:#192033;text-decoration:underline;font-size:13px;width:auto;padding:12px 0}
+#question-screen{padding-top:24px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:800;font-size:23px;line-height:1.55;margin:24px 0 18px;padding:0;width:100%}
+#progress{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}#progress span{height:9px;border-radius:3px;background:#e8eaf0}#progress .answered{background:#79A7F5}#progress .current{outline:2px solid #192033;outline-offset:1px}
+#options label{border:2px solid #d9dde5;border-radius:12px;padding:16px 12px;margin:12px 0;font-size:16px;cursor:pointer}#options label:has(input:checked){background:#F3E46B;border-color:#192033}#options input{margin-top:5px}
+.question-navigation{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:22px}.question-navigation .secondary{margin:0}
+#axes .axis-explanation{font-size:14px;margin:10px 0 22px}.mock-notice{padding:12px;background:#fff8d6;border-radius:10px;font-size:13px}
+#share-url{display:block;width:100%;height:auto;padding:12px;font-size:14px}#share-output button{margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fb;padding:12px;font:inherit;font-size:13px}
+#share-status,#app-status{overflow-wrap:anywhere}#app-status:empty{display:none}.result-navigation{padding-top:24px}
+/* Deep blue keeps the approved background; black text avoids low contrast. */
+.primary{color:#000}#line-preview{color:#192033}
+#start-screen h1 span{display:inline-block}#question-form{margin-top:24px}
+
+/* V4.2 approved face artwork: compact frame with space around ears and accessories. */
+.character-frame{width:260px;max-width:85%;height:220px;margin:12px auto 20px}
+#operator-panel{border:2px solid #192033;border-radius:14px;padding:18px;margin-top:24px}
+@media print{.no-capture,#operator-panel{display:none!important}}
+
+/* Share actions simplified by user request. */
+#share-section{border-bottom:0;padding-bottom:24px}#share-status:empty{display:none}
+.result-divider{border:0;border-top:1px solid #ddd;margin:0}
+.result-navigation{display:grid;gap:12px}.result-navigation .secondary{margin-top:0}

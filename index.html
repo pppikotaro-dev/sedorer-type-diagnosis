@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>あなたは何せどらー？</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+<main>
+  <header><span>SEDORER TYPE</span><span id="result-number">RESULT</span></header>
+  <p id="load-status" role="status">表示データを読み込んでいます…</p>
+  <noscript><p>表示確認にはJavaScriptを有効にしてください。</p></noscript>
+  <div id="start-screen" hidden>
+    <div class="kicker">FIND YOUR SEDORER TYPE</div>
+    <h1 tabindex="-1"><span>あなたは</span><span>何せどらー？</span></h1>
+    <p>自分に合ったやり方を見つけよう</p>
+    <img class="collection" src="assets/collection.png" alt="承認済みのせどらー8タイプのキャラクター一覧">
+    <p class="intro-facts">全15問 · 約3〜4分（暫定） · 無料 · 登録不要</p>
+    <p>今の自分に一番近いものを選んでください。</p>
+    <p class="note">回答傾向から、自分に合った取り組み方を知るための診断です。能力や成功の確率を測るものではありません。</p>
+    <button id="begin" type="button" class="primary">診断をはじめる</button>
+    <button id="resume" type="button" class="secondary" hidden>途中から再開</button>
+  </div>
+  <div id="question-screen" hidden>
+    <p id="question-counter" class="kicker"></p>
+    <div id="progress" role="progressbar" aria-label="回答の進捗" aria-valuemin="0" aria-valuemax="15"></div>
+    <form id="question-form">
+      <fieldset><legend id="question-text" tabindex="-1"></legend><div id="options"></div></fieldset>
+      <div class="question-navigation"><button id="back" type="button" class="secondary">戻る</button><button id="next" type="submit" class="primary" disabled>次へ</button></div>
+    </form>
+    <button id="pause" type="button" class="text-button">スタート画面へ</button>
+    <p class="note">回答はこのタブ内で保持されます。再診断を始めると前の回答は消えます。</p>
+  </div>
+  <div id="missing-screen" hidden><h1>結果を開けませんでした</h1><p id="missing-message" role="alert"></p><button id="missing-home" class="primary">診断スタートへ</button></div>
+  <p id="app-status" role="status" aria-live="polite" class="note"></p>
+  <div id="result" hidden>
+    <div class="hero">
+      <div class="tag" id="type-code"></div>
+      <img id="character" alt="">
+      <div>あなたは…</div><h1 data-field="name" tabindex="-1"></h1>
+      <b data-field="catchphrase"></b><p class="tag" id="axis-summary"></p>
+    </div>
+    <section>
+      <div class="kicker">01 / YOUR BALANCE</div><h2>あなたの3つの傾向</h2>
+      <div id="axes"></div>
+      <p class="note">割合は回答傾向を表す独自の指標です。能力の優劣や成功の確率を示すものではありません。50:50の場合は、その軸の最初の質問の回答でタイプを決めています。</p>
+    </section>
+    <section>
+      <div class="kicker">02 / ABOUT YOU</div><h2>あなたはこんな人</h2>
+      <p data-field="description"></p><h3>あなたの5つの強み</h3><p data-field="strengths"></p>
+      <h3>つまずきやすいポイント</h3><p data-field="pitfalls"></p>
+    </section>
+    <section>
+      <div class="kicker">03 / YOUR HINTS</div><h2>自分の特性を活かすヒント</h2>
+      <div class="tile"><b>情報の集め方</b><span data-hint="information"></span></div>
+      <div class="tile"><b>始め方</b><span data-hint="starting"></span></div>
+      <div class="tile"><b>学び方</b><span data-hint="learning"></span></div>
+      <div class="tile"><b>つまずいた時のヒント</b><span data-hint="stuck"></span></div>
+      <h3>成長のためのアドバイス</h3><p data-field="advice"></p><b data-field="closing"></b>
+    </section>
+    <section id="self-check">
+      <div class="kicker">04 / SELF CHECK</div>
+      <h2><span id="check-title"></span> <span id="count" role="status" aria-live="polite">0</span>/10</h2>
+      <p class="note">遊びとして楽しむチェックです。診断の採点には影響しません。</p><div id="checks"></div><button id="reset-checks" type="button">チェックをリセット</button>
+    </section>
+    <hr class="result-divider">
+    <div class="result-navigation no-capture"><button id="edit-answers" type="button" class="secondary">回答を見直す</button><button id="restart" type="button" class="primary">もう一度診断する</button></div>
+    <footer>この診断は自己理解のための参考情報です。心理学的に検証された診断ではありません。｜ 診断ロジック V4.1 / V4.2 MONITOR</footer>
+  </div>
+</main>
+</body>
+</html>
