@@ -17,8 +17,15 @@
 
 /* Phase 02 additions. Phase 01 base styles and approved character frame are retained. */
 .collection{display:block;width:100%;height:auto;margin:24px 0}
-#start-screen{padding-top:28px}#start-screen h1{font-size:clamp(40px,10vw,52px);font-weight:900;line-height:1.35}
-.intro-facts{background:#F3E46B;padding:12px;border-radius:12px;font-weight:700;font-size:14px}
+#start-screen{padding-top:18px}
+.start-hero{background:#F3E46B;border:2px solid #192033;border-radius:22px;text-align:center;padding:24px 10px;box-shadow:4px 4px #192033}
+#start-screen h1{font-size:clamp(36px,9vw,52px);font-weight:900;line-height:1.3;margin:12px 0}
+#start-screen h1 span{display:block}
+.start-hero p{font-size:clamp(12px,3.3vw,16px);font-weight:700;margin:12px 0 0}
+.start-hero .kicker{color:#192033;font-size:10px}
+.intro-facts{text-align:center;font-weight:600;font-size:11px;color:#555;margin:12px 0}
+#start-screen #begin{background:#4975CB;color:#000;border:2px solid #192033;box-shadow:4px 4px #192033;padding:18px 12px;font-size:20px;margin:12px 0 6px}
+#start-screen #begin:active{transform:translate(2px,2px);box-shadow:2px 2px #192033}
 .primary{background:#4975CB;color:white}.secondary{background:white;color:#192033;border:1px solid #192033;margin-top:10px}
 button:disabled{opacity:.5;cursor:not-allowed}button:not(:disabled){cursor:pointer}
 .text-button{background:none;color:#192033;text-decoration:underline;font-size:13px;width:auto;padding:12px 0}
@@ -31,7 +38,7 @@ button:disabled{opacity:.5;cursor:not-allowed}button:not(:disabled){cursor:point
 #share-status,#app-status{overflow-wrap:anywhere}#app-status:empty{display:none}.result-navigation{padding-top:24px}
 /* Deep blue keeps the approved background; black text avoids low contrast. */
 .primary{color:#000}#line-preview{color:#192033}
-#start-screen h1 span{display:inline-block}#question-form{margin-top:24px}
+#question-form{margin-top:24px}
 
 /* V4.2 approved face artwork: compact frame with space around ears and accessories. */
 .character-frame{width:260px;max-width:85%;height:220px;margin:12px auto 20px}
