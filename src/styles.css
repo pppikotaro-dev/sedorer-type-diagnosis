@@ -49,3 +49,6 @@ button:disabled{opacity:.5;cursor:not-allowed}button:not(:disabled){cursor:point
 #share-section{border-bottom:0;padding-bottom:24px}#share-status:empty{display:none}
 .result-divider{border:0;border-top:1px solid #ddd;margin:0}
 .result-navigation{display:grid;gap:12px}.result-navigation .secondary{margin-top:0}
+
+/* Hide only the two heading paw decorations; approved source artwork stays intact. */
+.collection{clip-path:polygon(0 0,14% 0,14% 11%,20% 11%,20% 0,80% 0,80% 11%,86% 11%,86% 0,100% 0,100% 100%,0 100%)}
