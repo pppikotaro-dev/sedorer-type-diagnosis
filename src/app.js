@@ -1,4 +1,5 @@
-import {scoreAnswers,validateQuestions,validateResult,axisExplanation,AXIS_KEYS,AXES,themeColor} from './scoring.js';
+import {resultURL,resultFromHash} from './result-link.js';
+import {scoreAnswers,validateQuestions,validateResult,axisExplanation,AXIS_KEYS,AXES,themeColor,lineMessage} from './scoring.js';
 const q=s=>document.querySelector(s);
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
 const DRAFT='sedora.draft.v41';
@@ -30,7 +31,7 @@ async function start(){
   document.querySelectorAll('[data-hint]').forEach(el=>{el.textContent=hints[current.type][el.dataset.hint];});
   q('#axis-summary').textContent=[current.type[0]==='L'?'根拠':'共感',current.type[1]==='P'?'計画':'実践',current.type[2]==='I'?'自考':'対話'].join(' × ');q('.hero').style.background=themeColor(current.percent[0]);q('.hero').style.color=current.percent[0]>=83?'#000000':'#192033';q('#axes').replaceChildren();
   AXES.forEach(([left,right],i)=>{const ends=node('div');ends.className='ends';ends.append(node('span',`${left} ${current.percent[i]}%`),node('span',`${right} ${100-current.percent[i]}%`));const bar=node('div');bar.className='bar';bar.setAttribute('aria-hidden','true');const fill=node('span');fill.style.width=current.percent[i]+'%';bar.append(fill);const explanation=node('p',axisExplanation(explanations,AXIS_KEYS[i],current.percent[i]));explanation.className='axis-explanation';q('#axes').append(ends,bar,explanation);});
-  q('#check-title').textContent=d.name+'あるある';q('#checks').replaceChildren();d.self_check.forEach(text=>{const label=node('label'),input=node('input');input.type='checkbox';label.append(input,document.createTextNode(text));q('#checks').append(label);});resetChecks();q('#edit-answers').hidden=shared;q('[data-field="name"]').focus({preventScroll:true});
+  q('#check-title').textContent=d.name+'あるある';q('#checks').replaceChildren();d.self_check.forEach(text=>{const label=node('label'),input=node('input');input.type='checkbox';label.append(input,document.createTextNode(text));q('#checks').append(label);});resetChecks();q('#edit-answers').hidden=shared;q('#restart').textContent=shared?'自分も診断する':'もう一度診断する';q('#result-share-status').textContent='';q('#result-link-fallback').hidden=true;q('#line-share').href='https://line.me/R/share?text='+encodeURIComponent(lineMessage(d.name,resultURL(current,location.href)));q('[data-field="name"]').focus({preventScroll:true});
  }
  // Restore only validated option IDs; never score a partially answered draft.
  try{const draft=JSON.parse(sessionStorage.getItem(DRAFT)||'null');if(draft&&Array.isArray(draft.answers)&&draft.answers.length===15&&draft.answers.every((a,i)=>a===null||questions[i].options.some(o=>o.id===a))&&Number.isInteger(draft.index)&&draft.index>=0&&draft.index<15){answers=draft.answers;index=draft.index;completed=draft.completed===true&&answers.every(Boolean);}}catch{status('保存された回答を読み込めませんでした。新しく診断できます。');}
@@ -39,7 +40,19 @@ async function start(){
  q('#question-form').onsubmit=event=>{event.preventDefault();if(!answers[index])return;if(index<14){index++;question();}else{try{const result=scoreAnswers(questions,answers);completed=true;saveDraft();show(result);}catch(error){status(error.message);}}};
  q('#edit-answers').onclick=()=>{clearHash();index=0;question();};q('#restart').onclick=()=>{clearHash();answers=Array(15).fill(null);index=0;completed=false;saveDraft();home();};q('#missing-home').onclick=()=>{clearHash();home();};
  q('#checks').onchange=()=>{q('#count').textContent=String(document.querySelectorAll('#checks input:checked').length);};q('#reset-checks').onclick=resetChecks;
- clearHash();
- if(completed)show(scoreAnswers(questions,answers));else home();
+ function sharedRoute(){
+  if(!location.hash){if(completed)show(scoreAnswers(questions,answers));else home();return;}
+  try{show(resultFromHash(location.hash),{shared:true});}
+  catch(error){epoch++;current=null;switchScreen('missing-screen');q('#missing-message').textContent=error.message;}
+ }
+ q('#copy-result-link').onclick=async()=>{
+  if(!current)return;
+  const url=resultURL(current,location.href);
+  try{await navigator.clipboard.writeText(url);q('#result-share-status').textContent='結果URLをコピーしました。';}
+  catch{q('#result-link-fallback').hidden=false;q('#result-link-fallback').value=url;q('#result-link-fallback').focus();q('#result-link-fallback').select();q('#result-share-status').textContent='選択されたURLをコピーしてください。';}
+ };
+ window.addEventListener('hashchange',sharedRoute);
+ sharedRoute();
+
 }
 start().catch(error=>{for(const name of ['start-screen','question-screen','result','missing-screen'])q('#'+name).hidden=true;q('#load-status').hidden=false;q('#load-status').textContent='読み込みに失敗しました。通信環境を確認して再読み込みしてください。'+error.message;q('#load-status').setAttribute('role','alert');});

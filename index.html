@@ -9,6 +9,7 @@
   <link rel="icon" href="data:,">
   <title>あなたは何せどらー？</title>
   <link rel="stylesheet" href="src/styles.css">
+  <link rel="stylesheet" href="src/result-link.css">
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
@@ -68,6 +69,12 @@
       <div class="kicker">04 / SELF CHECK</div>
       <h2><span id="check-title"></span> <span id="count" role="status" aria-live="polite">0</span>/10</h2>
       <p class="note">遊びとして楽しむチェックです。診断の採点には影響しません。</p><div id="checks"></div><button id="reset-checks" type="button">チェックをリセット</button>
+    </section>
+    <section id="result-share" class="no-capture">
+      <a id="line-share" target="_blank" rel="noopener noreferrer">LINEで診断結果を送る</a>
+      <button id="copy-result-link" type="button" class="secondary">結果URLをコピー</button>
+      <p id="result-share-status" role="status" aria-live="polite"></p>
+      <input id="result-link-fallback" type="text" readonly hidden aria-label="コピーする結果URL">
     </section>
     <hr class="result-divider">
     <div class="result-navigation no-capture"><button id="edit-answers" type="button" class="secondary">回答を見直す</button><button id="restart" type="button" class="primary">もう一度診断する</button></div>
