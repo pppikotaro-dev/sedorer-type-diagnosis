@@ -9,8 +9,10 @@
   <link rel="icon" href="data:,">
   <title>あなたは何せどらー？</title>
   <link rel="stylesheet" href="src/styles.css?v=result-image-1">
-  <script type="module" src="src/app.js?v=result-image-1"></script>
+  <script type="module" src="src/v44-app.js"></script>
   <link rel="stylesheet" href="src/result-link.css">
+  <link rel="stylesheet" href="src/v43-preview.css">
+<link rel="stylesheet" href="src/v44.css">
 </head>
 <body>
 <main>
@@ -21,20 +23,21 @@
     <div class="start-hero">
       <div class="kicker">FIND YOUR SEDORER TYPE</div>
       <h1 tabindex="-1"><span>あなたは</span><span>何せどらー？</span></h1>
-      <p>自分に合ったやり方を見つけよう</p>
+      <p>あなたのつまずきポイントと<br>自分に合った学び方がわかる！</p>
     </div>
     <div class="collection-art"><img class="collection" src="assets/collection.png" alt="せどらー8タイプのキャラクター一覧"></div>
     <button id="begin" type="button" class="primary">診断をはじめる</button>
     <button id="resume" type="button" class="secondary" hidden>途中から再開</button>
-    <p class="intro-facts">全15問 · 約3〜4分（暫定） · 無料 · 登録不要</p>
-    <p>今の自分に一番近いものを選んでください。</p>
-    <p class="note">回答傾向から、自分に合った取り組み方を知るための診断です。能力や成功の確率を測るものではありません。</p>
+    <p class="intro-facts">全15問 · 約3〜4分 · 無料 · 登録不要</p>
+    <p>リサーチや実践で、時間をかけすぎたり、次に何をするか迷ったり。15問の回答傾向から、つまずきやすい場面の例と、自分に合った学び方・改善のヒントを紹介します。</p>
+    <p class="note">結果は回答傾向から考えられる参考情報です。性格・能力・適性や、実際のつまずき原因を決めるものではありません。</p>
   </div>
   <div id="question-screen" hidden>
     <p id="question-counter" class="kicker"></p>
     <div id="progress" role="progressbar" aria-label="回答の進捗" aria-valuemin="0" aria-valuemax="15"></div>
     <form id="question-form">
-      <fieldset><legend id="question-text" tabindex="-1"></legend><div id="options"></div></fieldset>
+      <fieldset><legend id="question-text" tabindex="-1"></legend><div class="ideas"><div id="left-idea"></div><div id="right-idea"></div></div>
+      <div id="options"></div><p class="scale-help">自分に近いほうの丸を選んでね。<br>迷ったら、内側の小さな丸を選べるよ。</p></fieldset>
       <div class="question-navigation"><button id="back" type="button" class="secondary">戻る</button><button id="next" type="submit" class="primary" disabled>次へ</button></div>
     </form>
     <button id="pause" type="button" class="text-button">スタート画面へ</button>
@@ -89,7 +92,7 @@
     </section>
     <hr class="result-divider">
     <div class="result-navigation no-capture"><button id="edit-answers" type="button" class="secondary">回答を見直す</button><button id="restart" type="button" class="primary">もう一度診断する</button></div>
-    <footer>この診断は自己理解のための参考情報です。心理学的に検証された診断ではありません。｜ 診断ロジック V4.1 / V4.2 MONITOR</footer>
+    <footer>この診断は自己理解のための参考情報です。心理学的に検証された診断ではありません。｜ 診断ロジック V4.1 / V4.4</footer>
   </div>
 </main>
 </body>
